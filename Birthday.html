@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Simi</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to bottom, #ffe6f0, #fff0f5);
+      text-align: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    h1, h2, p {
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    h1 {
+      color: #ff66b2;
+      font-size: 3em;
+      margin-top: 40px;
+      text-shadow: 2px 2px 5px #ffb6d9;
+    }
+
+    p {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px;
+      border-radius: 25px;
+      font-size: 1.2em;
+      max-width: 800px;
+      margin: 40px auto;
+      line-height: 1.7em;
+      color: #333;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 50px;
+      color: #ff66b2;
+      font-size: 2em;
+      text-shadow: 1px 1px 4px #ffb6d9;
+    }
+
+    /* Envelope */
+    .envelope {
+      width: 150px;
+      height: 100px;
+      background: #ff66b2;
+      border-radius: 10px;
+      margin: 150px auto;
+      position: relative;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      perspective: 600px;
+      transition: transform 1s;
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 75px solid transparent;
+      border-right: 75px solid transparent;
+      border-bottom: 50px solid #ff3385;
+      border-radius: 5px;
+    }
+
+    .envelope.open {
+      transform: rotateX(180deg);
+    }
+
+    /* Balloons */
+    .balloon {
+      position: fixed;
+      width: 80px;
+      height: 120px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: floatUp linear infinite;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 2s;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      width: 2px;
+      height: 30px;
+      background: #555;
+      transform: translateX(-50%);
+    }
+
+    .balloon1 { background: radial-gradient(circle at 30% 30%, #ff66b2, #ff3385); left: 10%; animation-duration: 8s; }
+    .balloon2 { background: radial-gradient(circle at 30% 30%, #66ccff, #3385ff); left: 25%; animation-duration: 10s; }
+    .balloon3 { background: radial-gradient(circle at 30% 30%, #ffcc66, #ff9933); left: 40%; animation-duration: 12s; }
+    .balloon4 { background: radial-gradient(circle at 30% 30%, #99ff99, #33cc33); left: 55%; animation-duration: 9s; }
+    .balloon5 { background: radial-gradient(circle at 30% 30%, #ff99ff, #cc33cc); left: 70%; animation-duration: 11s; }
+    .balloon6 { background: radial-gradient(circle at 30% 30%, #66ffff, #33cccc); left: 85%; animation-duration: 13s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-150vh) rotate(360deg); }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2s infinite;
+      opacity: 0;
+      transition: opacity 2s;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.8; transform: scale(1); }
+      50% { opacity: 0.2; transform: scale(0.5); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Envelope -->
+  <div class="envelope" id="envelope"></div>
+
+  <!-- Balloons -->
+  <div class="balloon balloon1"></div>
+  <div class="balloon balloon2"></div>
+  <div class="balloon balloon3"></div>
+  <div class="balloon balloon4"></div>
+  <div class="balloon balloon5"></div>
+  <div class="balloon balloon6"></div>
+
+  <!-- Sparkles -->
+  <div class="sparkle" style="top:10%; left:20%; animation-delay:0s;"></div>
+  <div class="sparkle" style="top:40%; left:70%; animation-delay:1s;"></div>
+  <div class="sparkle" style="top:60%; left:50%; animation-delay:0.5s;"></div>
+  <div class="sparkle" style="top:20%; left:80%; animation-delay:1.5s;"></div>
+  <div class="sparkle" style="top:75%; left:25%; animation-delay:0.3s;"></div>
+
+  <!-- Message -->
+  <div id="message">
+    <h1>Happy Birthday Simi 🤍</h1>
+    <p id="birthdayText">
+      Happy 16th Birthday, Simi! I honestly don’t even know where to start because words will never be enough to describe how amazing you are. From the very first moment I met you, I knew that you were someone truly special, someone who could light up a room just by being in it. You are, without a doubt, the kindest, most caring, and most genuine person I have ever met. The way you care about everyone around you, how you always think of others before yourself, and how your heart is full of love and warmth—it amazes me every single day. And then there’s your cuteness… Simi, you are just unbelievably cute in every way—your smile, your laughter, the little things you do that make my heart melt. On top of that, you are so beautiful, inside and out, and every time I look at you, I feel so lucky that someone as incredible as you is mine.<br><br>
+      I love how we can spend hours together just talking, laughing, or even playing COD, and every single second feels like the best moment of my life. You have this magical ability to make ordinary days feel extraordinary, just by being yourself. Your presence makes everything better, brighter, and happier, and I honestly can’t imagine my life without you in it. Simi, you are my happiness, my comfort, my joy, and my favorite person in the whole world. On your 16th birthday, I want you to know that you are loved more than words could ever say, cherished beyond measure, and appreciated for everything you are. I hope this year brings you endless smiles, love, and all the happiness you deserve because someone as amazing as you deserves nothing less than the absolute best. Happy birthday, my beautiful, sweet, perfect.i love u so much Simi
+    </p>
+    <h2>I love you so much 🫂</h2>
+  </div>
+
+  <!-- Birthday Music -->
+  <audio id="birthdayMusic" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_b7f9c68d38.mp3?filename=happy-birthday-13441.mp3" preload="auto"></audio>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const message = document.getElementById('message');
+    const balloons = document.querySelectorAll('.balloon');
+    const sparkles = document.querySelectorAll('.sparkle');
+    const birthdayText = document.getElementById('birthdayText');
+    const music = document.getElementById('birthdayMusic');
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.add('open');
+      setTimeout(() => {
+        // Show message
+        message.querySelectorAll('h1, p, h2').forEach(el => el.style.opacity = 1);
+        // Show balloons
+        balloons.forEach(b => b.style.opacity = 1);
+        // Show sparkles
+        sparkles.forEach(s => s.style.opacity = 1);
+        // Hide envelope
+        envelope.style.display = 'none';
+
+        // Voice reading
+        const msg = new SpeechSynthesisUtterance();
+        msg.text = birthdayText.innerText;
+        msg.rate = 0.9;
+        msg.pitch = 1;
+        const voices = speechSynthesis.getVoices();
+        msg.voice = voices.find(v => v.name.toLowerCase().includes('male') || v.name.toLowerCase().includes('en')) || voices[0];
+        window.speechSynthesis.speak(msg);
+
+        // Play music
+        music.volume = 0.5; // soft background
+        music.play();
+
+      }, 1000);
+    });
+  </script>
+
+</body>
+</html>
